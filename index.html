@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaPro | Learn Languages</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090b18;
+  --panel:#111429;
+  --card:#171b35;
+  --border:#282c50;
+  --text:#f7f7ff;
+  --muted:#999fbd;
+  --purple:#8755ff;
+  --pink:#ce54f5;
+  --cyan:#39d9ed;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+
+.app {display:flex;min-height:100vh}
+
+.sidebar {
+  width:230px;
+  background:#0d1021;
+  border-right:1px solid var(--border);
+  padding:28px 17px;
+  position:fixed;
+  top:0;bottom:0;
+  display:flex;
+  flex-direction:column;
+  z-index:10;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:23px;
+  font-weight:800;
+  margin-bottom:48px;
+}
+
+.logo-icon {
+  width:43px;height:43px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#874aff,#d34ef2);
+  font-size:23px;
+  box-shadow:0 0 25px #874aff55;
+}
+
+.logo span {color:#a980ff}
+
+.menu {display:grid;gap:10px}
+
+.menu button {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border:0;
+  padding:15px;
+  border-radius:12px;
+  color:#aab0ce;
+  background:transparent;
+  text-align:left;
+  transition:.3s;
+}
+
+.menu button:hover,.menu button.active {
+  color:white;
+  background:linear-gradient(100deg,#7438ed,#49258e);
+  box-shadow:0 5px 20px #7438ed35;
+}
+
+.menu button span {font-size:20px}
+
+.sidebar-bottom {
+  margin-top:auto;
+  background:linear-gradient(135deg,#241c4e,#151a36);
+  border:1px solid #494078;
+  padding:20px;
+  border-radius:17px;
+  text-align:center;
+}
+
+.sidebar-bottom .trophy {font-size:36px}
+.sidebar-bottom p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-top:10px;
+}
+
+.main {
+  margin-left:230px;
+  width:calc(100% - 230px);
+  padding:24px 30px;
+  max-width:1800px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:28px;
+}
+
+.search {
+  width:min(550px,65%);
+  position:relative;
+}
+
+.search input {
+  width:100%;
+  padding:15px 18px 15px 45px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:white;
+  outline:none;
+}
+
+.search input:focus {border-color:var(--purple)}
+.search span {
+  position:absolute;
+  left:17px;top:14px;
+  font-size:18px;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar {
+  width:40px;height:40px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#7446ff,#e34df0);
+  font-weight:bold;
+}
+
+.hero {
+  min-height:245px;
+  border-radius:25px;
+  padding:38px;
+  background:
+  radial-gradient(circle at 80% 30%,#7139c9 0,transparent 30%),
+  radial-gradient(circle at 95% 100%,#2636a7 0,transparent 40%),
+  linear-gradient(120deg,#171934,#24164b);
+  border:1px solid #454078;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.hero h1 {
+  font-size:clamp(26px,3vw,39px);
+  line-height:1.25;
+  max-width:540px;
+}
+
+.gradient-text {
+  background:linear-gradient(90deg,#a88aff,#ed7dff);
+  color:transparent;
+  background-clip:text;
+}
+
+.hero p {
+  color:#b7bad6;
+  margin:15px 0 22px;
+  line-height:1.7;
+}
+
+.primary-btn {
+  border:0;
+  padding:13px 23px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#7143ef,#bd47ed);
+  color:white;
+  font-weight:700;
+  box-shadow:0 5px 25px #9749ed55;
+  transition:.25s;
+}
+
+.primary-btn:hover {transform:translateY(-3px)}
+
+.globe {
+  font-size:125px;
+  margin-right:50px;
+  filter:drop-shadow(0 0 35px #598aff);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {transform:translateY(-15px)}
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:30px 0 17px;
+}
+
+.section-heading h2 {font-size:19px}
+
+.section-heading a {
+  color:#a888ff;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.languages {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.language {
+  min-height:145px;
+  border-radius:17px;
+  padding:20px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffffff25;
+  transition:.3s;
+}
+
+.language:hover {
+  transform:translateY(-5px);
+  border-color:#fff;
+}
+
+.language.selected {
+  outline:2px solid #b67aff;
+  box-shadow:0 0 20px #a44aff40;
+}
+
+.language:nth-child(1) {
+  background:linear-gradient(120deg,#1767d7,#122a6c);
+}
+.language:nth-child(2) {
+  background:linear-gradient(120deg,#8245cb,#38206f);
+}
+.language:nth-child(3) {
+  background:linear-gradient(120deg,#bd702e,#63351e);
+}
+.language:nth-child(4) {
+  background:linear-gradient(120deg,#c34eaa,#61236e);
+}
+
+.language .flag {font-size:37px}
+.language h3 {margin:12px 0 5px}
+.language p {font-size:12px;color:#e0dcf5}
+
+.dashboard {
+  display:grid;
+  grid-template-columns:1.05fr 1.65fr 1fr;
+  gap:17px;
+  margin-top:25px;
+}
+
+.card {
+  background:linear-gradient(145deg,#171a35,#111429);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:21px;
+  min-width:0;
+}
+
+.card-title {
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.progress-area {
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.circle {
+  width:125px;height:125px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:conic-gradient(#bd65ff 75%,#303052 0);
+  position:relative;
+}
+
+.circle::before {
+  content:"";
+  position:absolute;
+  width:99px;height:99px;
+  background:#171a35;
+  border-radius:50%;
+}
+
+.circle strong {
+  z-index:1;
+  font-size:23px;
+}
+
+.stats {display:grid;gap:17px}
+
+.stat {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.stat-icon {
+  width:37px;height:37px;
+  background:#292449;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+}
+
+.stat strong {font-size:18px}
+.stat small {display:block;color:var(--muted);font-size:10px;margin-top:4px}
+
+.vocab {
+  background:#202344;
+  padding:22px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.sound {
+  width:60px;height:60px;
+  border:0;
+  border-radius:50%;
+  background:#403078;
+  color:#c69bff;
+  font-size:25px;
+}
+
+.vocab h2 {font-size:25px}
+.vocab p {color:#b6a6ff;margin-top:6px}
+
+.vocab-image {
+  font-size:52px;
+  padding:15px;
+}
+
+.vocab-controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:17px;
+}
+
+.small-btn {
+  background:#292c50;
+  color:white;
+  border:0;
+  padding:10px 17px;
+  border-radius:25px;
+}
+
+.favorites {display:grid;gap:13px}
+
+.favorite {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+}
+
+.favorite-icon {
+  width:40px;height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#292b50;
+  font-size:20px;
+}
+
+.favorite small {
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.bottom-grid {
+  display:grid;
+  grid-template-columns:1.15fr 1.35fr 1.1fr;
+  gap:17px;
+  margin-top:20px;
+}
+
+.promo {
+  background:linear-gradient(120deg,#087c91,#5e35bb,#8d3bd4);
+  border:1px solid #62e2e9;
+}
+
+.promo p {
+  font-size:12px;
+  color:#e0e7ff;
+  margin-top:10px;
+  line-height:1.7;
+}
+
+.promo .primary-btn {
+  background:white;
+  color:#5230a4;
+  margin-top:15px;
+}
+
+.quiz-question {
+  margin-bottom:18px;
+  font-weight:600;
+  line-height:1.6;
+}
+
+.answers {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.answer {
+  padding:12px;
+  background:#222644;
+  border:1px solid #383c60;
+  color:white;
+  border-radius:10px;
+  text-align:left;
+}
+
+.answer:hover {border-color:#9c6bff}
+.answer:disabled {opacity:.7;cursor:default}
+.answer.correct {background:#126b53}
+.answer.wrong {background:#883e53}
+
+#quizResult {
+  margin-top:13px;
+  font-size:13px;
+}
+
+.chart {
+  height:135px;
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-end;
+  gap:10px;
+  padding-top:15px;
+  border-bottom:1px solid #3d4162;
+}
+
+.bar {
+  width:12%;
+  background:linear-gradient(0deg,#7137d5,#d66aff);
+  border-radius:8px 8px 0 0;
+  min-height:10px;
+  position:relative;
+  transition:.4s;
+}
+
+.bar:hover {filter:brightness(1.4)}
+
+.days {
+  display:flex;
+  justify-content:space-around;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:10px;
+}
+
+.page-section {display:none}
+.page-section.active {display:block}
+
+body.light {
+  --bg:#edf0fa;
+  --panel:#fff;
+  --card:#fff;
+  --border:#d9dced;
+  --text:#222641;
+  --muted:#69718e;
+}
+
+body.light .sidebar {background:#fff}
+body.light .search input {color:#222}
+body.light .card {background:#fff}
+body.light .circle::before {background:#fff}
+body.light .vocab {background:#e8e9fa}
+body.light .answer,body.light .small-btn {background:#e6e7f5;color:#222}
+body.light .favorite-icon {background:#e8e9fa}
+
+.mobile-menu {
+  display:none;
+  background:transparent;
+  color:white;
+  border:0;
+  font-size:24px;
+}
+
+@media(max-width:1100px) {
+  .dashboard {grid-template-columns:1fr 1.5fr}
+  .bottom-grid {grid-template-columns:1fr 1fr}
+  .bottom-grid .card:last-child {grid-column:span 2}
+  .languages {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    transform:translateX(-100%);
+    transition:.3s;
+    box-shadow:10px 0 40px #0008;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {margin-left:0;width:100%;padding:17px}
+  .mobile-menu {display:block}
+  .topbar {flex-wrap:wrap}
+  .search {order:3;width:100%}
+  .hero {padding:25px;min-height:220px}
+  .globe {font-size:65px;margin:0}
+  .hero h1 {font-size:25px}
+  .dashboard,.bottom-grid {grid-template-columns:1fr}
+  .bottom-grid .card:last-child {grid-column:auto}
+  .languages {grid-template-columns:1fr 1fr}
+  .card {padding:16px}
+}
+
+@media(max-width:400px) {
+  .languages {grid-template-columns:1fr}
+  .globe {display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🧠</div>
+    Lingua<span>Pro</span>
+  </div>
+
+  <div class="menu">
+    <button class="active" onclick="navigate('home',this)"><span>⌂</span> Bosh sahifa</button>
+    <button onclick="navigate('vocabulary',this)"><span>📖</span> So'zlar</button>
+    <button onclick="navigate('quizPage',this)"><span>📝</span> Test</button>
+    <button onclick="navigate('statistics',this)"><span>📊</span> Statistika</button>
+    <button onclick="navigate('favoritesPage',this)"><span>♡</span> Sevimlilar</button>
+    <button onclick="toggleTheme()"><span>⚙</span> Mavzuni o'zgartirish</button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="trophy">🏆</div>
+    <h3>Katta maqsadlar</h3>
+    <p>Har kuni yangi so'z o'rganing va maqsadingizga yaqinlashing!</p>
+  </div>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+
+  <div class="search">
+    <span>⌕</span>
+    <input id="searchInput" placeholder="So'z qidirish... (masalan: hello)" oninput="searchWords()">
+  </div>
+
+  <div class="profile">
+    <span>🔔</span>
+    <div class="avatar">S</div>
+    <strong>Solixa</strong>
+  </div>
+</div>
+
+<section id="home" class="page-section active">
+
+<div class="hero">
+  <div>
+    <h1>Yangi tilni o'rganing,<br><span class="gradient-text">dunyo sizniki bo'lsin!</span></h1>
+    <p>LinguaPro bilan yangi tillarni oson va qiziqarli tarzda o'rganing.</p>
+    <button class="primary-btn" onclick="document.getElementById('languages').scrollIntoView({behavior:'smooth'})">▶ Boshlash</button>
+  </div>
+  <div class="globe">🌎</div>
+</div>
+
+<div class="section-heading" id="languages">
+  <h2>🌍 O'rganish uchun til tanlang</h2>
+  <a onclick="showAllLanguages()">Barchasi →</a>
+</div>
+
+<div class="languages">
+  <div class="language selected" onclick="selectLanguage('English',this)">
+    <div class="flag">🇬🇧</div>
+    <h3>Ingliz tili</h3>
+    <p>English Language</p>
+  </div>
+  <div class="language" onclick="selectLanguage('Russian',this)">
+    <div class="flag">🇷🇺</div>
+    <h3>Rus tili</h3>
+    <p>Русский язык</p>
+  </div>
+  <div class="language" onclick="selectLanguage('German',this)">
+    <div class="flag">🇩🇪</div>
+    <h3>Nemis tili</h3>
+    <p>Deutsch</p>
+  </div>
+  <div class="language" onclick="selectLanguage('French',this)">
+    <div class="flag">🇫🇷</div>
+    <h3>Fransuz tili</h3>
+    <p>Français</p>
+  </div>
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+  <div class="card-title">📊 Sizning progress</div>
+  <div class="progress-area">
+    <div class="circle"><strong id="progressPercent">75%</strong></div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-icon">📖</div>
+        <div><strong id="learnedCount">124</strong><small>O'rganilgan so'zlar</small></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">🔥</div>
+        <div><strong>12</strong><small>Kun ketma-ket</small></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">⭐</div>
+        <div><strong id="xpCount">850</strong><small>Umumiy ball</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="vocabulary">
+  <div class="card-title">📚 Yangi so'zlar</div>
+  <div class="vocab">
+    <button class="sound" onclick="speakCurrent()">🔊</button>
+    <div>
+      <h2 id="word">Beautiful</h2>
+      <p id="translation">Chiroyli</p>
+    </div>
+    <div class="vocab-image">🌄</div>
+  </div>
+  <div class="vocab-controls">
+    <button class="small-btn" onclick="previousWord()">← Oldingi</button>
+    <span id="wordCounter">1 / 10</span>
+    <button class="primary-btn" onclick="nextWord()">Keyingi →</button>
+  </div>
+</div>
+
+<div class="card" id="favoritesPage">
+  <div class="card-title">⭐ Sevimli so'zlar</div>
+  <div class="favorites" id="favoritesList">
+    <p style="color:var(--muted);font-size:13px">Hozircha sevimli so'zlar yo'q.</p>
+  </div>
+</div>
+
+</div>
+
+<div class="bottom-grid">
+
+<div class="card promo">
+  <div class="card-title">🎯 Bilimingizni sinab ko'ring!</div>
+  <h3>O'zingizni sinang!</h3>
+  <p>Qiziqarli testlar orqali bilimingizni mustahkamlang.</p>
+  <button class="primary-btn" onclick="navigate('quizPage',document.querySelectorAll('.menu button')[2])">Test boshlash →</button>
+</div>
+
+<div class="card" id="quizPage">
+  <div class="card-title">🧠 Test: <span id="quizLanguage">English</span></div>
+  <p class="quiz-question" id="question">"House" so'zining tarjimasi nima?</p>
+  <div class="answers" id="answers"></div>
+  <p id="quizResult"></p>
+  <button class="small-btn" onclick="startQuiz()">Testni qayta boshlash</button>
+</div>
+
+<div class="card" id="statistics">
+  <div class="card-title">📈 O'rganish statistikasi</div>
+  <p style="font-size:12px;color:var(--muted)">Haftalik faollik</p>
+  <div class="chart" id="chart">
+    <div class="bar" style="height:35%"></div>
+    <div class="bar" style="height:65%"></div>
+    <div class="bar" style="height:50%"></div>
+    <div class="bar" style="height:85%"></div>
+    <div class="bar" style="height:70%"></div>
+    <div class="bar" style="height:45%"></div>
+    <div class="bar" style="height:95%"></div>
+  </div>
+  <div class="days">
+    <span>Dush</span><span>Sesh</span><span>Chor</span>
+    <span>Pay</span><span>Jum</span><span>Shan</span><span>Yak</span>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section class="page-section" id="quizPageFull">
+  <div class="card">
+    <h2>🧠 Bilimingizni sinang</h2>
+    <p style="color:var(--muted);margin:15px 0">Til tanlab test ishlang.</p>
+    <div id="fullQuiz"></div>
+    <button class="primary-btn" onclick="startQuiz()">Testni boshlash</button>
+  </div>
+</section>
+
+<section class="page-section" id="favoritesFull">
+  <div class="card">
+    <h2>⭐ Saqlangan so'zlaringiz</h2>
+    <div class="favorites" id="allFavorites"></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const database = {
+ English: [
+  ["Beautiful","Chiroyli"],["Knowledge","Bilim"],
+  ["Adventure","Sarguzasht"],["Dream","Orzu"],
+  ["Friend","Do'st"],["Success","Muvaffaqiyat"],
+  ["Freedom","Erkinlik"],["Journey","Sayohat"],
+  ["Courage","Jasorat"],["Happiness","Baxt"]
+ ],
+ Russian: [
+  ["Привет","Salom"],["Спасибо","Rahmat"],
+  ["Книга","Kitob"],["Друг","Do'st"],
+  ["Любовь","Sevgi"],["Мечта","Orzu"],
+  ["Красивый","Chiroyli"],["Счастье","Baxt"]
+ ],
+ German: [
+  ["Hallo","Salom"],["Danke","Rahmat"],
+  ["Freund","Do'st"],["Buch","Kitob"],
+  ["Liebe","Sevgi"],["Schön","Chiroyli"],
+  ["Traum","Orzu"],["Haus","Uy"]
+ ],
+ French: [
+  ["Bonjour","Salom"],["Merci","Rahmat"],
+  ["Ami","Do'st"],["Livre","Kitob"],
+  ["Amour","Sevgi"],["Belle","Chiroyli"],
+  ["Rêve","Orzu"],["Maison","Uy"]
+ ]
+};
+
+const voiceLanguages = {
+ English:"en-US",Russian:"ru-RU",
+ German:"de-DE",French:"fr-FR"
+};
+
+let language="English";
+let index=0;
+let words=database[language];
+let favorites=JSON.parse(localStorage.getItem("linguaFavorites")||"[]");
+let learned=Number(localStorage.getItem("linguaLearned")||124);
+let xp=Number(localStorage.getItem("linguaXP")||850);
+let quizIndex=0;
+let score=0;
+let quizQuestions=[];
+
+function selectLanguage(name,element) {
+ language=name;
+ words=database[name];
+ index=0;
+
+ document.querySelectorAll(".language").forEach(
+  item=>item.classList.remove("selected")
+ );
+ if(element) element.classList.add("selected");
+
+ document.getElementById("quizLanguage").textContent=name;
+ renderWord();
+ startQuiz();
+}
+
+function renderWord() {
+ const item=words[index];
+ document.getElementById("word").textContent=item[0];
+ document.getElementById("translation").textContent=item[1];
+ document.getElementById("wordCounter").textContent=
+  (index+1)+" / "+words.length;
+}
+
+function nextWord() {
+ index=(index+1)%words.length;
+ renderWord();
+}
+
+function previousWord() {
+ index=(index-1+words.length)%words.length;
+ renderWord();
+}
+
+function speakCurrent() {
+ const utterance=new SpeechSynthesisUtterance(words[index][0]);
+ utterance.lang=voiceLanguages[language];
+ speechSynthesis.cancel();
+ speechSynthesis.speak(utterance);
+}
+
+function toggleFavorite(word,translation) {
+ const exists=favorites.some(item=>
+  item.word===word && item.language===language
+ );
+
+ if(exists) {
+  favorites=favorites.filter(item=>
+   !(item.word===word && item.language===language)
+  );
+ } else {
+  favorites.push({word,translation,language});
+ }
+
+ localStorage.setItem("linguaFavorites",JSON.stringify(favorites));
+ renderFavorites();
+}
+
+function renderFavorites() {
+ const container=document.getElementById("favoritesList");
+ const all=document.getElementById("allFavorites");
+
+ const html=favorites.length ? favorites.map(item=>`
+  <div class="favorite">
+   <div class="favorite-icon">💜</div>
+   <div style="flex:1">
+    <strong>${item.word}</strong>
+    <small>${item.translation} · ${item.language}</small>
+   </div>
+   <button class="small-btn" onclick="toggleFavorite('${item.word}','${item.translation}')">✕</button>
+  </div>
+ `).join("") : '<p style="color:var(--muted)">Hozircha saqlangan so‘zlar yo‘q.</p>';
+
+ container.innerHTML=html;
+ all.innerHTML=html;
+}
+
+function searchWords() {
+ const value=document.getElementById("searchInput").value.toLowerCase();
+
+ const result=words.filter(item=>
+  item[0].toLowerCase().includes(value) ||
+  item[1].toLowerCase().includes(value)
+ );
+
+ document.getElementById("word").textContent=
+  result.length ? result[0][0] : "Topilmadi";
+
+ document.getElementById("translation").textContent=
+  result.length ? result[0][1] : "Boshqa so'z qidiring";
+}
+
+function navigate(id,button) {
+ document.querySelectorAll(".page-section").forEach(
+  section=>section.classList.remove("active")
+ );
+
+ let target={
+  home:"home",
+  vocabulary:"home",
+  quizPage:"quizPageFull",
+  statistics:"home",
+  favoritesPage:"favoritesFull"
+ }[id]||"home";
+
+ document.getElementById(target).classList.add("active");
+
+ document.querySelectorAll(".menu button").forEach(
+  item=>item.classList.remove("active")
+ );
+ if(button) button.classList.add("active");
+
+ document.getElementById("sidebar").classList.remove("open");
+
+ if(id==="vocabulary") {
+  document.getElementById("vocabulary").scrollIntoView({behavior:"smooth"});
+ }
+ if(id==="statistics") {
+  document.getElementById("statistics").scrollIntoView({behavior:"smooth"});
+ }
+ if(id==="favoritesPage") renderFavorites();
+ if(id==="quizPage") startQuiz();
+}
+
+function toggleTheme() {
+ document.body.classList.toggle("light");
+ localStorage.setItem("linguaTheme",
+  document.body.classList.contains("light")?"light":"dark");
+}
+
+function toggleMenu() {
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+function showAllLanguages() {
+ document.getElementById("languages").scrollIntoView({behavior:"smooth"});
+}
+
+function startQuiz() {
+ score=0;
+ quizIndex=0;
+ quizQuestions=[...words].sort(()=>Math.random()-.5).slice(0,5);
+ showQuestion();
+}
+
+function showQuestion() {
+ if(quizIndex>=quizQuestions.length) {
+  document.getElementById("question").textContent=
+   "Test tugadi! Natijangiz: "+score+"/5";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("quizResult").textContent=
+   "🎉 Ajoyib! Test yakunlandi.";
+  return;
+ }
+
+ const current=quizQuestions[quizIndex];
+ document.getElementById("question").textContent=
+  '"'+current[0]+'" so‘zining tarjimasi nima?';
+
+ document.getElementById("quizResult").textContent=
+  "Savol "+(quizIndex+1)+" / 5";
+
+ let options=[
+  current[1],
+  ...words.filter(item=>item[1]!==current[1])
+   .sort(()=>Math.random()-.5).slice(0,3).map(item=>item[1])
+ ];
+
+ options=[...new Set(options)].sort(()=>Math.random()-.5);
+
+ document.getElementById("answers").innerHTML="";
+
+ options.forEach(option=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=option;
+  btn.onclick=()=>checkAnswer(option,current[1],btn);
+  document.getElementById("answers").appendChild(btn);
+ });
+}
+
+function checkAnswer(selected,correct,button) {
+ const buttons=document.querySelectorAll("#answers button");
+ buttons.forEach(btn=>btn.disabled=true);
+
+ if(selected===correct) {
+  score++;
+  xp+=10;
+  learned++;
+  localStorage.setItem("linguaXP",xp);
+  localStorage.setItem("linguaLearned",learned);
+  button.classList.add("correct");
+  document.getElementById("quizResult").textContent="✅ To‘g‘ri javob! +10 XP";
+ } else {
+  button.classList.add("wrong");
+  buttons.forEach(btn=>{
+   if(btn.textContent===correct) btn.classList.add("correct");
+  });
+  document.getElementById("quizResult").textContent=
+   "❌ To‘g‘ri javob: "+correct;
+ }
+
+ document.getElementById("learnedCount").textContent=learned;
+ document.getElementById("xpCount").textContent=xp;
+
+ quizIndex++;
+ setTimeout(showQuestion,1200);
+}
+
+if(localStorage.getItem("linguaTheme")==="light") {
+ document.body.classList.add("light");
+}
+
+renderWord();
+renderFavorites();
+startQuiz();
+</script>
+</body>
+</html>
